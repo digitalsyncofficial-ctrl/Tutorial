@@ -6,7 +6,6 @@ using UnityEngine;
 /// </summary>
 
 [RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(Animator))]
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -17,6 +16,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator animator;
 
+    [Header("Test Flip")]
+    [SerializeField] public GameObject graphics;
+
 
     private Vector2 movement;
 
@@ -24,13 +26,9 @@ public class PlayerMovement : MonoBehaviour
     {
         // Автоматически подтягиваем компоненты, если они есть на объекте
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
+        animator = graphics.GetComponent<Animator>();
     }
 
-    void Start()
-    {
-        
-    }
 
     void Update()
     {
@@ -59,9 +57,9 @@ public class PlayerMovement : MonoBehaviour
         // Отражение спрайта при движении влево/вправо
         if (movement.x != 0)
         {
-            Vector3 scale = transform.localScale;
+            Vector3 scale = graphics.transform.localScale;
             scale.x = Mathf.Sign(movement.x) * Mathf.Abs(scale.x);
-            transform.localScale = scale;
+            graphics.transform.localScale = scale;
         }
     }
 }
